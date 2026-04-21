@@ -1,0 +1,183 @@
+<link rel="stylesheet" href="style.css">
+
+
+  <header class="navbar">
+    <div class="logo">Rodrigo</div>
+    <nav class="menu">
+      <ul>
+        <li><a href="#sobre">Sobre Mim</a></li>
+        <li><a href="#trabalhos">Trabalhos</a></li>
+        <li><a href="#parcerias">Parcerias</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <section id="hero">
+    <img src="minha-foto.jpeg" alt="Meu perfil" class="profile-img">
+    <h1>Rodrigo</h1>
+    <p>Programador & Designer apaixonado por tecnologia, jogos e apps.</p>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre Mim</h2>
+    <p>
+      Sou desenvolvedor e designer com mais de 18 projetos concluídos em design e websites.
+      Amo criar experiências digitais elegantes e funcionais, explorando sempre novas tecnologias.
+    </p>
+  </section>
+
+  <section id="trabalhos">
+    <h2>Trabalhos Realizados</h2>
+    <p>Sites, jogos e aplicativos criados com foco em inovação e estética impecável.</p>
+    <div class="projects-grid">
+      <div class="project-card">Projeto 1</div>
+      <div class="project-card">Projeto 2</div>
+      <div class="project-card">Projeto 3</div>
+    </div>
+  </section>
+
+  <section id="parcerias">
+    <h2>Parcerias</h2>
+    <p>Colaborei com equipes criativas e empresas que acreditam no poder da tecnologia.</p>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>📞 (99) 99999-9999</p>
+    <p>📧 meuemail@ficticio.com</p>
+  </section>
+
+  <footer>
+    <p>© 2026 Rodrigo - Todos os direitos reservados</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+// Efeito de fade-in ao rolar
+document.addEventListener("scroll", () => {
+  const sections = document.querySelectorAll("section");
+  sections.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      sec.classList.add("visible");
+    }
+  });
+});
+
+
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #0b0c10; /* preto */
+  color: #c5c6c7;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1f2833; /* azul marinho escuro */
+  padding: 1rem 2rem;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #66fcf1; /* verde musgo claro */
+  transition: color 0.3s ease;
+}
+
+.menu a:hover {
+  color: #45a29e;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 25px;
+  background: #66fcf1;
+  margin: 4px 0;
+  transition: transform 0.3s ease;
+}
+
+.hamburger:hover span:nth-child(1) {
+  transform: translateX(5px);
+}
+.hamburger:hover span:nth-child(2) {
+  transform: translateX(-5px);
+}
+.hamburger:hover span:nth-child(3) {
+  transform: translateX(5px);
+}
+
+#hero {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.profile-img {
+  width: 200px;
+  border-radius: 50%;
+  border: 4px solid #45a29e;
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+section {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.projects-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.project-card {
+  background: #1f2833;
+  padding: 2rem;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+footer {
+  background: #1f2833;
+  text-align: center;
+  padding: 1rem;
+  color: #66fcf1;
+}
+section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
